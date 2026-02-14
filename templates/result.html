@@ -1,0 +1,94 @@
+{% extends 'base.html' %} {% block title %}Result{% endblock %} {% block content
+%}
+<style>
+  /* Your CSS remains unchanged */
+</style>
+
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+      <div class="card p-4">
+        <div class="text-center mb-4">
+          <h3 class="mb-2">🧠 Prediction Result</h3>
+          <p class="text-muted">Your personalized sleep disorder analysis</p>
+        </div>
+
+        <!-- User info -->
+        <div class="mb-3 text-center user-info">
+          <p><strong>User:</strong> {{ username }} ({{ email }})</p>
+        </div>
+
+        <hr />
+
+        <!-- Prediction Outcome -->
+        <div class="mb-4">
+          <h5><i class="bi bi-bar-chart-fill me-1"></i> Outcome</h5>
+          <div class="alert-modern">{{ last.prediction_text|safe }}</div>
+        </div>
+
+        <!-- Advice -->
+        <div class="mb-4">
+          <h5><i class="bi bi-lightbulb-fill me-1"></i> Advice</h5>
+          <ul class="list-unstyled">
+            {% for tip in last.advice %}
+            <li>✅ {{ tip }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Sleep vs Stress Chart -->
+        <div class="mb-4">
+          <h5>
+            <i class="bi bi-activity me-1"></i> Sleep Quality vs Stress Level
+          </h5>
+          <div class="chart-container">
+            <canvas id="sqChart"></canvas>
+          </div>
+          <small class="text-muted d-block mt-2 text-center">
+            Sleep Quality (1-10) vs Stress Level (1-10)
+          </small>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-center mt-4" style="gap: 20px">
+          <a href="/download_pdf" class="btn-login" target="_blank">
+            <i class="bi bi-download me-1"></i> Download PDF
+          </a>
+          <a href="{{ url_for('predict_page') }}" class="btn-backbutton">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ChartJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Bootstrap Icons -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+/>
+
+<script>
+  // Only render the chart
+  const ctx = document.getElementById('sqChart').getContext('2d');
+  const sqChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+          labels: ['Sleep Quality', 'Stress Level'],
+          datasets: [{
+              label: 'Your Score',
+              data: [{{ last.sleep_quality }}, {{ last.stress_level }}],
+              backgroundColor: ['#4f46e5', '#f43f5e']
+          }]
+      },
+      options: {
+          scales: { y: { beginAtZero: true, max: 10 } },
+          plugins: { legend: { display: false } }
+      }
+  });
+</script>
+
+{% endblock %}

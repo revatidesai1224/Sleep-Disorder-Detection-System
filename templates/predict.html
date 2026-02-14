@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Sleep Disorder Detector{% endblock %}
+
+{% block content %}
+<style>
+  /* ==== MAIN CARD ==== */
+  .predict-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 40px 45px;
+    max-width: 900px;
+    margin: 40px auto;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    animation: fadeSlide 0.9s ease-out;
+    z-index: 2;
+  }
+  @keyframes fadeSlide { from { opacity:0; transform:translateY(40px);} to {opacity:1; transform:translateY(0);} }
+  .predict-header { text-align:center; margin-bottom:25px; }
+  .predict-header h1 { font-weight:800; color:#4f46e5; }
+  .predict-header p { color:#666; font-size:0.95rem; }
+  label { font-weight:600; color:#333; margin-bottom:6px; display:inline-block; }
+  .form-control { border-radius:12px; border:1px solid #ccc; margin-bottom:15px; }
+  .form-control:focus { border-color:#6366f1; box-shadow:0 0 10px rgba(99,102,241,0.25);}
+  .btn-predict { background: linear-gradient(135deg, #4f46e5, #6d28d9); border:none; border-radius:14px; padding:14px 0; font-weight:700; color:#fff; font-size:1.05rem; width:100%; transition: all 0.35s ease; box-shadow:0 8px 25px rgba(79,70,229,0.4);}
+</style>
+
+<div class="container">
+  <div class="alert alert-danger mt-3">
+    ⚠️ This tool is for informational purposes only and not a substitute for professional medical advice.
+  </div>
+
+  <div class="predict-card">
+    <div class="predict-header">
+      <h1><i class="fas fa-brain"></i> Sleep Disorder Detector</h1>
+      <p>Analyze your sleep and lifestyle patterns intelligently 💫</p>
+    </div>
+
+    <!-- ✅ Form POSTS normally to /predict -->
+    <form method="POST" action="/predict">
+      <!-- ROW 1 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Gender:</label><br/>
+          <div class="form-check form-check-inline">
+            <input type="radio" name="feature1" value="1" checked class="form-check-input" id="male"/>
+            <label for="male" class="form-check-label">Male ♂️</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="radio" name="feature1" value="0" class="form-check-input" id="female"/>
+            <label for="female" class="form-check-label">Female ♀️</label>
+          </div>
+        </div>
+        <div class="form-group col-md-6">
+          <label>BMI Category:</label><br/>
+          <select name="feature8" class="form-control">
+            <option value="0">Normal</option>
+            <option value="1">Overweight</option>
+            <option value="2">Obese</option>
+            <option value="3">Underweight</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Age:</label>
+          <input type="number" class="form-control" name="feature2" placeholder="e.g., 25" required/>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Occupation:</label>
+          <select name="feature3" class="form-control" required>
+            <option value="" disabled selected>Select occupation</option>
+            <option value="0">Healthcare</option>
+            <option value="1">Engineering & Tech</option>
+            <option value="2">Finance & Business</option>
+            <option value="3">Education / Student</option>
+            <option value="4">Legal</option>
+            <option value="5">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ROW 3 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Sleep Duration (hrs):</label>
+          <input type="number" step="0.1" name="feature4" class="form-control" placeholder="e.g., 7.5" required/>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Quality of Sleep (1-10):</label>
+          <input type="number" name="feature5" class="form-control" placeholder="Rate 1-10" required/>
+        </div>
+      </div>
+
+      <!-- ROW 4 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Physical Activity (10-100):</label>
+          <input type="number" name="feature6" class="form-control" placeholder="Enter activity level" required/>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Stress Level (1-10):</label>
+          <input type="number" name="feature7" class="form-control" placeholder="Rate stress level" required/>
+        </div>
+      </div>
+
+      <!-- ROW 5 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Blood Pressure (High):</label>
+          <input type="number" name="feature9" class="form-control" placeholder="Systolic BP" required/>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Blood Pressure (Low):</label>
+          <input type="number" name="feature10" class="form-control" placeholder="Diastolic BP" required/>
+        </div>
+      </div>
+
+      <!-- ROW 6 -->
+      <div class="row">
+        <div class="form-group col-md-6">
+          <label>Heart Rate:</label>
+          <input type="number" name="feature11" class="form-control" placeholder="bpm" required/>
+        </div>
+        <div class="form-group col-md-6">
+          <label>Daily Steps:</label>
+          <input type="number" name="feature12" class="form-control" placeholder="Enter steps" required/>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-predict mt-3">Predict 🔍</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,313 @@
+{% extends 'base.html' %} {% block title %}Admin Dashboard{% endblock %} {%
+block content %}
+
+<!-- ==== ADMIN DASHBOARD STYLES ==== -->
+<style>
+  /* ===== GLOBAL STYLING ===== */
+  .admin-dashboard {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+  }
+
+  .admin-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.9s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .admin-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 2rem;
+    color: #3b3b98;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ===== METRIC CARDS ===== */
+  .metric-card {
+    border-radius: 18px;
+    padding: 22px;
+    color: #fff;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    animation: popIn 0.8s ease;
+  }
+
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .metric-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+  }
+
+  .metric-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+  }
+  .bg-success-gradient {
+    background: linear-gradient(135deg, #16a085, #1abc9c);
+  }
+  .bg-info-gradient {
+    background: linear-gradient(135deg, #00b4d8, #48cae4);
+  }
+
+  /* ===== CHART SECTION ===== */
+  #disorderChart {
+    max-height: 350px;
+    animation: fadeChart 1.2s ease;
+  }
+
+  @keyframes fadeChart {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* ===== MODERN TABLE ===== */
+  .recent-table {
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    animation: slideUp 1s ease;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .recent-table table {
+    margin: 0;
+    border-collapse: collapse;
+  }
+
+  .recent-table th {
+    background: linear-gradient(135deg, #3b3b98, #4e54c8);
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .recent-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px;
+    color: #333;
+    background: rgba(255, 255, 255, 0.9);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .recent-table tr:hover td {
+    background: #f0f2ff;
+    transform: scale(1.01);
+  }
+
+  .recent-table tbody tr {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .recent-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  /* Zebra Stripes */
+  .recent-table tbody tr:nth-child(odd) td {
+    background: rgba(245, 247, 255, 0.9);
+  }
+
+  /* Sticky Header */
+  .recent-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  /* Icons inside metric cards */
+  .metric-icon {
+    font-size: 2rem;
+    opacity: 0.9;
+  }
+</style>
+
+<!-- ==== ADMIN DASHBOARD ==== -->
+<div class="admin-dashboard">
+  <div class="admin-card">
+    <h3 class="admin-title">🧑‍💼 Admin Dashboard</h3>
+
+    <!-- ==== METRIC CARDS ==== -->
+    <div class="row text-center mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="metric-card bg-primary-gradient">
+          <i class="bi bi-people-fill metric-icon"></i>
+          <div class="metric-title mt-2">Total Users</div>
+          <div class="metric-value">{{ total_users }}</div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="metric-card bg-success-gradient">
+          <i class="bi bi-activity metric-icon"></i>
+          <div class="metric-title mt-2">Total Predictions</div>
+          <div class="metric-value">{{ total_predictions }}</div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="metric-card bg-info-gradient">
+          <i class="bi bi-clock-history metric-icon"></i>
+          <div class="metric-title mt-2">Recent Predictions</div>
+          <div class="metric-value">{{ recent|length }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== CHART SECTION ==== -->
+    <div class="mt-5">
+      <h5 class="text-center mb-3">📊 Predictions by Disorder</h5>
+      <canvas id="disorderChart"></canvas>
+    </div>
+
+    <!-- ==== TABLE SECTION ==== -->
+    <div class="mt-5">
+      <h5 class="text-center mb-3">🕒 Recent Predictions</h5>
+      <div class="table-responsive recent-table">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Email</th>
+              <th>Code</th>
+              <th>Disorder</th>
+              <th>Sleep Q</th>
+              <th>Stress</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r['email'] }}</td>
+              <td>{{ r['pred_code'] }}</td>
+              <td>{{ r['pred_text']|safe }}</td>
+              <td>{{ r['sleep_quality'] }}</td>
+              <td>{{ r['stress_level'] }}</td>
+              <td>{{ r['created_at'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==== CHART.JS ==== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const data = {{ disorder_counts | tojson | safe }};
+  const ctx = document.getElementById('disorderChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['No Disorder', 'Sleep Apnea', 'Insomnia', 'Narcolepsy', 'RLS'],
+      datasets: [{
+        label: 'Prediction Count',
+        data: data,
+        backgroundColor: [
+          '#4f46e5cc',
+          '#ff4d6d',
+          '#ffd166',
+          '#118ab2',
+          '#9b5de5'
+        ],
+        borderRadius: 8,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      animation: {
+        duration: 1800,
+        easing: 'easeOutQuart'
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#3b3b98',
+          titleFont: { size: 14 },
+          bodyFont: { size: 13 },
+          padding: 10,
+          callbacks: {
+            label: function(context) {
+              return ` ${context.parsed.y} cases`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#333', font: { weight: 600 } },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#333' },
+          grid: { color: 'rgba(0,0,0,0.1)' }
+        }
+      }
+    }
+  });
+</script>
+
+{% endblock %}

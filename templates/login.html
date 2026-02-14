@@ -1,0 +1,197 @@
+{% extends 'base.html' %} 
+{% block title %}Login{% endblock %} 
+{% block content %}
+<style>
+  /* ===== CARD CONTAINER ===== */
+  .login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+
+  .login-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 35px;
+    width: 380px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: floatUp 1s ease forwards;
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg, #7b1fa2, #512da8, #00acc1, #7b1fa2);
+    animation: rotateGlow 6s linear infinite;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .login-card::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 16px;
+    background: #fff;
+    z-index: 1;
+  }
+
+  @keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ===== CONTENT ===== */
+  .login-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .login-header h3 {
+    color: #512da8;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 40px 12px 42px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 15px;
+  }
+
+  .input-group input:focus {
+    border-color: #7b1fa2;
+    box-shadow: 0 0 10px rgba(123, 31, 162, 0.3);
+    outline: none;
+  }
+
+  .input-group .icons {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #222;
+    font-size: 18px;
+  }
+
+  .btn-login {
+    background: linear-gradient(90deg, #7b1fa2, #512da8);
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(81, 45, 168, 0.35);
+  }
+
+  .btn-login:hover {
+    background: linear-gradient(90deg, #6a1b9a, #4527a0);
+    transform: translateY(-2px);
+  }
+
+  .btn-register {
+    display: block;
+    text-align: center;
+    background: linear-gradient(90deg, #00acc1, #26c6da);
+    border: none;
+    color: #fff !important;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 172, 193, 0.35);
+    text-decoration: none;
+    margin-top: 12px;
+  }
+
+  .btn-register:hover {
+    background: linear-gradient(90deg, #0097a7, #00bcd4);
+    transform: translateY(-2px);
+  }
+
+  .alert {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .alert-success { background: #d4edda; color: #155724; }
+  .alert-danger { background: #f8d7da; color: #721c24; }
+
+</style>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-content">
+      <div class="login-header">
+        <h3>Welcome Back 👋</h3>
+        <p class="text-muted">Login to your account</p>
+      </div>
+
+      <!-- Flashed messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ 'success' if category=='success' else 'danger' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Login error -->
+      {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <div class="input-group">
+          <i class="fas fa-envelope icons"></i>
+          <input type="email" name="email" placeholder="Email address" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock icons"></i>
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+
+      <a href="{{ url_for('register') }}" class="btn-register">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"></script>
+{% endblock %}

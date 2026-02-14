@@ -1,0 +1,229 @@
+{% extends 'base.html' %} {% block title %}Register{% endblock %} {% block
+content %}
+<style>
+  /* ===== CONTAINER ===== */
+  .register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+
+  /* ===== CARD ===== */
+  .register-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 35px;
+    width: 420px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: floatUp 1s ease forwards;
+  }
+
+  .register-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg, #7b1fa2, #512da8, #00acc1, #7b1fa2);
+    animation: rotateGlow 6s linear infinite;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .register-card::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 16px;
+    background: #fff;
+    z-index: 1;
+  }
+
+  @keyframes rotateGlow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* ===== CONTENT ===== */
+  .register-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .register-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .register-header h3 {
+    color: #512da8;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .register-header p {
+    color: #777;
+  }
+
+  /* ===== INPUT FIELDS ===== */
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 40px 12px 42px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 15px;
+  }
+
+  .input-group input:focus {
+    border-color: #7b1fa2;
+    box-shadow: 0 0 10px rgba(123, 31, 162, 0.3);
+    outline: none;
+  }
+
+  .input-group .icons {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #222;
+    font-size: 18px;
+  }
+
+  /* ===== REGISTER BUTTON ===== */
+  .btn-register {
+    background: linear-gradient(90deg, #7b1fa2, #512da8);
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(81, 45, 168, 0.35);
+  }
+
+  .btn-register:hover {
+    background: linear-gradient(90deg, #6a1b9a, #4527a0);
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(81, 45, 168, 0.5);
+  }
+
+  /* ===== LOGIN LINK ===== */
+  .login-link {
+    text-align: center;
+    margin-top: 15px;
+    color: #555;
+  }
+
+  .login-link a {
+    color: #00acc1;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .login-link a:hover {
+    color: #00838f;
+  }
+
+  /* ===== ALERT ===== */
+  .alert-warning {
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+    75% {
+      transform: translateX(-5px);
+    }
+  }
+</style>
+
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-content">
+      <div class="register-header">
+        <h3>Create Account ✨</h3>
+        <p>Join us and start your journey</p>
+      </div>
+
+      {% if msg %}
+      <div class="alert alert-warning">{{ msg }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <div class="input-group">
+          <i class="fas fa-user icons"></i>
+          <input type="text" name="name" placeholder="Full name" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope icons"></i>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email address"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock icons"></i>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-register">Register</button>
+      </form>
+
+      <div class="login-link">
+        Already registered?
+        <a href="{{ url_for('login') }}">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome Icons -->
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"
+  crossorigin="anonymous"
+></script>
+{% endblock %}

@@ -1,0 +1,237 @@
+{% extends 'base.html' %} {% block title %}Profile{% endblock %} {% block
+content %}
+<style>
+  /* ===== CONTAINER ===== */
+  .profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+
+  /* ===== CARD ===== */
+  .profile-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 40px 35px;
+    width: 480px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: floatUp 1s ease forwards;
+  }
+
+  .profile-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg, #7b1fa2, #512da8, #00acc1, #7b1fa2);
+    animation: rotateGlow 6s linear infinite;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .profile-card::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 16px;
+    background: #fff;
+    z-index: 1;
+  }
+
+  @keyframes rotateGlow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* ===== CONTENT ===== */
+  .profile-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .profile-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .profile-header h3 {
+    color: #512da8;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ===== INPUT FIELDS ===== */
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 40px 12px 42px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 15px;
+  }
+
+  .input-group input:focus {
+    border-color: #7b1fa2;
+    box-shadow: 0 0 10px rgba(123, 31, 162, 0.3);
+    outline: none;
+  }
+
+  .input-group .icons {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #222;
+    font-size: 18px;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-divider {
+    margin: 25px 0 15px;
+    border: 0;
+    border-top: 2px dashed #e0e0e0;
+  }
+
+  .section-title {
+    color: #5e35b1;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title i {
+    color: #7b1fa2;
+  }
+
+  /* ===== BUTTON ===== */
+  .btn-save {
+    background: linear-gradient(90deg, #7b1fa2, #512da8);
+    border: none;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(81, 45, 168, 0.35);
+  }
+
+  .btn-save:hover {
+    background: linear-gradient(90deg, #6a1b9a, #4527a0);
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(81, 45, 168, 0.5);
+  }
+
+  /* ===== ALERTS ===== */
+  .alert {
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-content">
+      <div class="profile-header">
+        <h3><i class="fas fa-user-circle"></i> My Profile</h3>
+        <p class="text-muted">Manage your personal details and password</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for cat, msg in messages %}
+      <div class="alert alert-{{ 'success' if cat=='success' else 'danger' }}">
+        {{ msg }}
+      </div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <form method="POST">
+        <div class="input-group">
+          <i class="fas fa-envelope icons"></i>
+          <input type="email" value="{{ user['email'] }}" readonly />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-user icons"></i>
+          <input type="text" name="name" value="{{ user['name'] }}" required />
+        </div>
+
+        <hr class="section-divider" />
+        <h5 class="section-title">
+          <i class="fas fa-lock icons"></i> Change Password
+        </h5>
+
+        <div class="input-group">
+          <i class="fas fa-key icons"></i>
+          <input
+            type="password"
+            name="current_password"
+            placeholder="Current password"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-unlock icons"></i>
+          <input
+            type="password"
+            name="new_password"
+            placeholder="New password"
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-check-circle icons"></i>
+          <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm new password"
+          />
+        </div>
+
+        <button type="submit" class="btn-save">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome Icons -->
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"
+  crossorigin="anonymous"
+></script>
+{% endblock %}
